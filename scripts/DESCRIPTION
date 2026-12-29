@@ -21,7 +21,7 @@ Imports:
     glue (>= 1.7.0),
     htmlwidgets (>= 1.6.0),
     httr2 (>= 1.1.0),
-    jsonlite (>= 1.8.0),
+    jsonlite (>= 1.8.8),
     knitr (>= 1.45),
     lidR (>= 4.1.0),
     rmarkdown (>= 2.25),
@@ -30,5 +30,5 @@ Imports:
     terra (>= 1.8-54),
     tibble (>= 3.2.0)
 Suggests:
-    png (>= 0.1-8),
+    png (>= 0.1-9),
     testthat (>= 3.0.0)
