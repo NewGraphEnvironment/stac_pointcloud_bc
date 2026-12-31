@@ -23,7 +23,7 @@ import laz_item
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "stacs.toml"
-STACS_VERSION = "0.2.0"
+STACS_VERSION = "0.8.0"
 
 
 @pytest.fixture(scope="module")
@@ -63,6 +63,15 @@ def test_the_password_is_named_never_given(cfg, tmp_path):
     leaky.write_text(CONFIG.read_text().replace("[transport]\n", "[transport]\npassword = \"x\"\n", 1))
     with pytest.raises(ConfigError, match=r"unknown key\(s\) in \[transport\]: password$"):
         read_config(str(leaky))
+
+
+def test_the_config_names_no_host_and_register_asks_for_one(cfg, monkeypatch, capsys):
+    """Each machine that registers keeps the ssh target in STACS_HOST. With none set,
+    `register` stops before it reaches anything."""
+    assert "host" not in cfg["transport"]
+    monkeypatch.delenv("STACS_HOST", raising=False)
+    assert stacs_main(["register", "--config", str(CONFIG), "--mode", "drift"]) == 2
+    assert "STACS_HOST" in capsys.readouterr().err
 
 
 def _item(drop_asset=False):

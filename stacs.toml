@@ -14,9 +14,8 @@ bucket_url = "https://stac-pointcloud-bc.s3.us-west-2.amazonaws.com"
 require = "laz"
 
 [transport]
-# The STAC host over the tailnet, as stac_dem_bc's stacs.toml documents (root only;
-# the DigitalOcean reserved IP 146.190.12.8 is the same machine).
-host = "root@geopro"
+# How stacs writes, over ssh to the STAC host. The host is not named here: stacs reads its ssh
+# target from STACS_HOST, which each machine that registers sets once.
 db = "stac"
 env_file = "/opt/geoserv/.env"
 workdir = "/opt/geoserv/scripts"
