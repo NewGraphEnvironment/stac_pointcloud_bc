@@ -7,7 +7,9 @@ collection. Sibling of [stac_elevation_bc](https://github.com/NewGraphEnvironmen
 which indexes the raster products of the same deliveries (DEM, DSM) as
 `stac-elevation-bc`. The `.laz` stay on the province's objectstore; this repo publishes
 item JSON to `s3://stac-pointcloud-bc` and registers it with
-[stacs](https://github.com/NewGraphEnvironment/stacs) (`stacs.toml`).
+[stacs](https://github.com/NewGraphEnvironment/stacs) (`stacs.toml`). `register` takes the STAC
+host's ssh target from the environment variable `STACS_HOST`, set once on each machine that
+registers, and no setting or script here names it; `verify` and the monthly run need none.
 
 **The repo holds discovery and item creation only.** Registration and verification are
 `stacs`. Change them there, not here.
