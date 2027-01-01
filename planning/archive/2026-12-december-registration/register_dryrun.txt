@@ -1,0 +1,24 @@
+collection : stac-pointcloud-bc
+mode       : drift
+asset audit: require=laz forbid=-
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 178516
+fetching 178516 item JSON(s) with 20 workers ...
+fetched    : 178516 of 178516 (0 failed)
+comparing every body with the API ...
+published  : 178516
+registered : 174282
+missing    : 4234
+orphaned   : 0
+changed    : 0
+collection : changed
+queryables : 0 missing, 0 changed
+to register: 4234
+[dryrun] reached https://images.a11s.one and <STACS_HOST>; the write, and the database check before it, did not run
+[dryrun] would upsert 4234 item(s) (collection: changed)
+  082-082e-2024-pointcloud-bc_082e031_1_3_1_xyes_8_utm11_20240726_20250705
+  082-082e-2024-pointcloud-bc_082e051_4_3_4_xyes_8_utm11_20240724_20250706
+  082-082e-2024-pointcloud-bc_082e051_4_4_1_xyes_8_utm11_20240726_20250706
+  082-082e-2024-pointcloud-bc_082e051_4_4_2_xyes_8_utm11_20240726_20250706
+  082-082e-2024-pointcloud-bc_082e051_4_4_3_xyes_8_utm11_20240724_20250706

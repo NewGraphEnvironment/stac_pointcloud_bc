@@ -1,0 +1,33 @@
+unknown PostgreSQL timezone: 'Canada/Pacific'; will use UTC
+collection : stac-pointcloud-bc
+mode       : drift
+asset audit: require=laz forbid=-
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 178516
+fetching 178516 item JSON(s) with 20 workers ...
+fetched    : 178516 of 178516 (0 failed)
+comparing every body with the API ...
+published  : 178516
+registered : 174282
+missing    : 4234
+orphaned   : 0
+changed    : 0
+collection : changed
+queryables : 0 missing, 0 changed
+to register: 4234
+audit      : 4234 item(s) against stac-pointcloud-bc (require=laz forbid=-)
+collections: 1
+payload : 32398257 bytes
+target  : stac db on <STACS_HOST>
+loaded   : 1 collections
+reached  : stac
+items   : 4234
+payload : 10346149 bytes
+target  : stac db on <STACS_HOST>
+loaded   : 4234 items
+reached  : stac
+verifying by set equality and content ...
+OK: the collection is served with the published body
+OK: every published item is served with the published body
+DONE: 4234 item(s) registered to stac-pointcloud-bc
