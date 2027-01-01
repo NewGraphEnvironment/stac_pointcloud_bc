@@ -40,7 +40,7 @@ Out of scope, so "nothing else changes" holds: #25 (date parser), #15, #17, #3.
 - [x] `bash scripts/s3_sync.sh --dryrun` again: expect uploading 0, `collection.json no`, 0 unbuilt, which proves the bucket holds the build (G2). Keep the scratch copy of the 0.3.0 bodies until the final verify (G7).
 
 ## Phase 5: Register
-- [x] Confirm the host's pypgstac is in 0.9.6–0.10.0 (stacs reads its private `_db`, G5): `ssh root@geopro 'cd /opt/geoserv/scripts && /root/.local/bin/uv pip show pypgstac'`, gated on what it prints.
+- [x] Confirm the host's pypgstac is in 0.9.6–0.10.0 (stacs reads its private `_db`, G5): `ssh <user>@<host> 'cd /opt/geoserv/scripts && ~/.local/bin/uv pip show pypgstac'`, gated on what it prints.
 - [x] `PYTHONUNBUFFERED=1 uv run stacs register --config stacs.toml --mode drift --dryrun`, logged, in place of the first verify (the same comparison, no write; G5). Expect published = registered = built, missing = new items, orphaned 0, changed = the compare's count, collection changed, queryables 1 missing (G6).
 - [x] `PYTHONUNBUFFERED=1 uv run stacs register --config stacs.toml --mode drift`, logged (65 min in 0.3.0). This is the first queryables load on this database.
 - [x] `stacs verify` again: `IN SYNC` with `1 declared queryable(s) served as declared`.
