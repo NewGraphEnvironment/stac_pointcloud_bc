@@ -18,7 +18,7 @@ name: Monthly update
 # drift`, and the job summary gives the commands. A month nobody registers is caught up by
 # the next registration.
 #
-# AWS: OIDC into role_gha_stac_pointcloud_bc (rtj#362): Get, Put and List on the bucket, no
+# AWS: OIDC into role_gha_stac_pointcloud_bc: Get, Put and List on the bucket, no
 # delete, trusted from main only. Its session lasts an hour, shorter than the build, so it is
 # assumed again before each step that writes. An hour also bounds one publish: the 40,000-item
 # ceiling (MAX_UPLOAD) is about 22 min of upload, and a full rewrite (95 min) is a release,
